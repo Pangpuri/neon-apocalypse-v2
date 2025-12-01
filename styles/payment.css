@@ -1,0 +1,142 @@
+/* ===========================
+   Payment Page Styles
+   =========================== */
+
+/* background Payment */
+.payment-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #0a0a0a 0%, #000000 100%);
+  color: #ffffff;
+  font-family: "Orbitron", sans-serif;
+}
+
+.payment-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,0,170,0.2), rgba(0,255,255,0.2));
+  filter: blur(80px);
+  z-index: 0;
+}
+
+
+.payment-box {
+  position: relative;
+  z-index: 1;
+  background: rgba(20,20,20,0.9);
+  border: 2px solid #ff00aa;
+  border-radius: 16px;
+  padding: 2rem;
+  max-width: 720px;
+  width: 90%;
+  box-shadow: 0 0 20px #ff00aa, 0 0 40px #00ffff;
+  text-align: center;
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Title */
+.payment-title {
+  font-family: "Orbitron", sans-serif;
+  text-shadow: 0 0 6px #0ff, 0 0 12px #0ff;
+}
+
+/* Receipt Preview */
+.receipt-preview {
+  text-align: left;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border: 1px solid #00ffff;
+  border-radius: 12px;
+  background: rgba(30,30,30,0.85);
+  box-shadow: 0 0 12px #00ffff;
+  animation: fadeInUp 1s ease forwards;
+}
+
+.receipt-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  color: #ff00aa;
+  text-shadow: 0 0 6px #ff00aa;
+}
+
+.receipt-items li {
+  margin-bottom: 0.5rem;
+  color: #00f7ff;
+}
+
+.receipt-total {
+  margin-top: 1rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #00ff88;
+}
+
+.receipt-customer {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  color: #01fff2;
+}
+
+
+.payment-btn {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(90deg, #ff00aa, #00ffff);
+  color: #000;
+  text-transform: uppercase;
+  box-shadow: 0 0 12px #ff00aa, 0 0 24px #00ffff;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  animation: fadeInUp 1.2s ease forwards;
+}
+
+.payment-btn:hover:not(:disabled) {
+  transform: scale(1.08) rotate(-1deg);
+  box-shadow: 0 0 24px #ff00aa, 0 0 48px #00ffff;
+}
+
+.payment-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Success message */
+.payment-success {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #00ff88;
+  text-shadow: 0 0 8px #00ff88;
+  margin-bottom: 1rem;
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.payment-text {
+  font-size: 1rem;
+  color: #ccc;
+  margin-bottom: 1rem;
+  animation: fadeInUp 1s ease forwards;
+}
+
+/* ===========================
+   Animations
+   =========================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

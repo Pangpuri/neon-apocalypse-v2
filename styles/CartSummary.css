@@ -1,0 +1,50 @@
+/* Container CartSummary */
+.cart-summary {
+  padding: 1rem;
+  background: rgba(25,25,35,0.95);
+  border-top: 1px solid rgba(0,255,255,0.4);
+  color: #fff;
+  font-family: "Orbitron", sans-serif;
+}
+
+/* Title */
+.cart-summary-title {
+  font-size: 1.2rem;
+  margin-bottom: 0.75rem;
+  color: #0ff;
+  text-shadow: 0 0 8px #0ff, 0 0 12px #0ff;
+  text-transform: uppercase;
+}
+
+/* subtotal */
+.cart-summary-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.cart-summary-list li {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.25rem 0;
+  font-size: 0.9rem;
+  color: #ddd;
+}
+
+/* Total */
+.cart-summary-total {
+  border-top: 1px solid rgba(0,255,255,0.4);
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #f0f;
+  text-shadow: 0 0 8px #f0f, 0 0 12px #f0f;
+}
+
+/* Quantity info */
+.cart-summary-qty {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: #aaa;
+  font-style: italic;
+}

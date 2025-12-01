@@ -1,0 +1,130 @@
+/* ===========================
+   Receipt Modal Styles
+   =========================== */
+
+/* Overlay */
+.receipt-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  backdrop-filter: blur(6px);
+}
+
+/* Modal box */
+.receipt-modal {
+  position: relative;
+  background: rgba(20,20,20,0.95);
+  border: 2px solid #ff00aa;
+  border-radius: 16px;
+  padding: 2rem;
+  max-width: 640px;
+  width: 90%;
+  color: #fff;
+  box-shadow: 0 0 20px #ff00aa, 0 0 40px #00ffff;
+}
+
+/* Close button */
+.receipt-close-btn {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  color: #aaa;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.receipt-close-btn:hover {
+  color: #ff4444;
+  transform: scale(1.2);
+}
+
+/* Neon utility classes */
+.neon-box {
+  background: rgba(20,20,20,0.9);
+  border: 2px solid #ff00aa;
+  box-shadow: 0 0 12px #ff00aa, 0 0 24px #00ffff;
+}
+
+.neon-text-green {
+  color: #00ff88;
+  text-shadow: 0 0 8px #00ff88;
+}
+
+/* ===========================
+   Animations (Enter/Exit)
+   =========================== */
+
+/* Enter */
+.receipt-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.receipt-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+/* Exit */
+.receipt-exit {
+  opacity: 1;
+  transform: translateY(0);
+}
+.receipt-exit-active {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+/* Overlay fade */
+.receipt-overlay.receipt-enter {
+  opacity: 0;
+}
+.receipt-overlay.receipt-enter-active {
+  opacity: 1;
+  transition: opacity 300ms ease;
+}
+.receipt-overlay.receipt-exit {
+  opacity: 1;
+}
+.receipt-overlay.receipt-exit-active {
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+/* ===========================
+   Responsive Design
+   =========================== */
+
+/* Tablet */
+@media (max-width: 768px) {
+  .receipt-modal {
+    max-width: 90%;
+    padding: 1.5rem;
+    border-radius: 12px;
+  }
+
+  .receipt-close-btn {
+    font-size: 1.2rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .receipt-modal {
+    max-width: 95%;
+    padding: 1rem;
+    border-radius: 10px;
+  }
+
+  .receipt-close-btn {
+    font-size: 1rem;
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+}

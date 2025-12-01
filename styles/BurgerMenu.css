@@ -1,0 +1,65 @@
+/* Hamburger Icon */
+.burger-icon {
+  position: relative;      
+  width: 32px;
+  height: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  background: none;
+  border: none;
+  z-index: 200;
+}
+.burger-icon span {
+  width: 100%;
+  height: 3px;
+  background: #00ffff;
+  border-radius: 2px;
+  box-shadow: 0 0 6px #00ffff, 0 0 12px #00ffff;
+  transition: all 0.3s ease;
+}
+.burger-icon.active span:nth-child(1) {
+  transform: rotate(45deg) translateY(14px);
+}
+.burger-icon.active span:nth-child(2) {
+  opacity: 0;
+}
+.burger-icon.active span:nth-child(3) {
+  transform: rotate(-45deg) translateY(-14px);
+}
+
+/* Dropdown Drawer */
+.burger-drawer {
+  position: absolute;
+  top: 100%;               
+  right: 10px;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0,255,255,0.3);
+  border-radius: 12px;
+  padding: 1rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-size: 1.2rem;
+  color: #fff;
+  z-index: 150;
+  animation: dropDown 0.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  box-shadow: 0 0 20px rgba(0,255,255,0.6), 0 0 40px rgba(255,0,255,0.4);
+}
+.burger-drawer a {
+  text-decoration: none;
+  color: #00ffff;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+.burger-drawer a:hover {
+  color: #ff00ff;
+  text-shadow: 0 0 8px #ff00ff, 0 0 16px #ff00ff;
+}
+
+/* Animation */
+@keyframes dropDown {
+  from { opacity: 0; transform: translateY(-15px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}

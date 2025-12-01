@@ -1,0 +1,134 @@
+:root {
+  --neon-cyan: #0ff;
+  --neon-magenta: #ff00ff;
+  --neon-pink: rgb(255, 0, 170);
+  --neon-pink-light: rgb(255, 0, 179);
+  --neon-pink-strong: rgb(255, 0, 85);
+}
+
+/* Global */
+* {
+  box-sizing: border-box;
+}
+
+/* Background */
+.checkout-bg {
+  position: fixed;
+  inset: 0;
+  background: url("/cyberpunk-bg04.png") center/cover no-repeat;
+  z-index: -1;
+  animation: bgPulse 3s infinite alternate ease-in-out;
+}
+
+@keyframes bgPulse {
+  from { filter: brightness(0.3); }
+  to   { filter: brightness(1); }
+}
+
+
+/* Layout */
+.checkout-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: "Orbitron", sans-serif;
+  color: #fff;
+  text-shadow: 0 0 6px var(--neon-cyan), 0 0 12px var(--neon-cyan);
+  position: relative;
+  z-index: 1;
+}
+
+.checkout-content,
+.checkout-form-container {
+  width: 100%;
+  margin: auto;
+  padding: 2rem;
+  max-width: 600px;
+}
+
+.checkout-form-container {
+  max-width: 800px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 2px solid var(--neon-pink);
+  border-radius: 12px;
+  box-shadow: 0 0 10px var(--neon-pink),
+              0 0 20px var(--neon-pink-light),
+              0 0 40px var(--neon-pink-strong);
+  animation: neonPulse 4s infinite ease-in-out;
+}
+
+@keyframes neonPulse {
+  0%   { box-shadow: 0 0 8px var(--neon-pink), 0 0 16px var(--neon-pink-light), 0 0 32px var(--neon-pink-strong); }
+  50%  { box-shadow: 0 0 14px var(--neon-pink), 0 0 28px var(--neon-pink-light), 0 0 56px var(--neon-pink-strong); }
+  100% { box-shadow: 0 0 8px var(--neon-pink), 0 0 16px var(--neon-pink-light), 0 0 32px var(--neon-pink-strong); }
+}
+
+/* Form */
+.checkout-form label {
+  display: block;
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.checkout-form input,
+.checkout-form textarea,
+.checkout-form button {
+  width: 100%;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.checkout-form input,
+.checkout-form textarea {
+  margin-top: 0.5rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--neon-cyan);
+  background: rgba(20, 20, 20, 0.9);
+  color: #fff;
+  box-shadow: 0 0 6px var(--neon-cyan), 0 0 12px var(--neon-cyan) inset;
+}
+
+.checkout-form input:focus,
+.checkout-form textarea:focus {
+  outline: none;
+  border-color: var(--neon-magenta);
+  box-shadow: 0 0 10px var(--neon-magenta), 0 0 12px var(--neon-magenta) inset;
+  background: rgba(30, 30, 30, 0.95);
+}
+
+.checkout-form button {
+  padding: 0.75rem;
+  margin-top: 1rem;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  background: var(--neon-cyan);
+  color: #000;
+  cursor: pointer;
+  box-shadow: 0 0 6px var(--neon-cyan), 0 0 12px var(--neon-cyan);
+}
+
+.checkout-form button:hover {
+  background: #00cccc;
+  box-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .checkout-content,
+  .checkout-form-container { max-width: 90%; padding: 1.5rem; }
+  .checkout-form input,
+  .checkout-form textarea { font-size: 0.95rem; }
+}
+
+@media (max-width: 600px) {
+  .checkout-content,
+  .checkout-form-container { max-width: 95%; padding: 1rem; }
+  .checkout-title { font-size: 1.8rem; }
+  .checkout-form input,
+  .checkout-form textarea { font-size: 0.9rem; padding: 0.6rem; }
+  .checkout-form button { font-size: 0.95rem; padding: 0.7rem; }
+}

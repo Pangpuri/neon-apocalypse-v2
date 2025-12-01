@@ -1,0 +1,29 @@
+.layout-body {
+  position: relative;
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #000000, #2e003e, #000000);
+  color: white;
+  overflow-x: hidden;
+}
+
+
+
+/* Overlay Layer (heroglass style, darker) */
+.layout-body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.7); /* เข้มกว่าเดิม */
+  backdrop-filter: blur(10px); /* เบลอแรงขึ้น */
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.15); /* ขอบเรืองแสงเบา ๆ */
+  z-index: 1;
+}
+
+/* Vignette Effect */
+.bg-vignette {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, transparent 70%, rgba(0, 0, 0, 0.85) 100%);
+  pointer-events: none;
+  z-index: 2;
+}

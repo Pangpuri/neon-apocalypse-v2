@@ -1,0 +1,104 @@
+/* Header Container */
+.header-container {
+  position: fixed;
+  box-sizing: border-box;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+
+  /* heroglass style */
+  backdrop-filter: blur(10px);
+  background-color: rgba(0, 0, 0, 0.6);
+
+  /* glow soft border */
+  box-shadow: 0 4px 20px rgba(0, 255, 255, 0.15),
+              0 6px 30px rgba(255, 0, 255, 0.1);
+}
+
+/* Logo */
+.header-logo {
+  font-size: 1.25rem;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  color: #00ffff;
+  text-shadow: 0 0 6px #00ffff, 0 0 12px #00ffff;
+}
+
+/* Navigation */
+.header-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  align-items: center; /* ✅ ให้ CartButton align กลาง */
+}
+
+/* Navigation Links */
+.nav-link {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #ff4da6;
+  text-shadow: 0 0 6px #ff4da6, 0 0 12px #ff4da6;
+}
+
+/* Footer Container */
+.footer-container {
+  box-sizing: border-box;
+  position: relative;
+  z-index: 50;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  padding: 1rem 0;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.85);
+
+  backdrop-filter: blur(8px);
+  background-color: rgba(0, 0, 0, 0.65);
+
+  box-shadow: 0 -2px 12px rgba(255, 0, 255, 0.15),
+              0 -4px 20px rgba(0, 255, 255, 0.1);
+
+  overflow: hidden;
+}
+
+/* Glow for text */
+.footer-glow {
+  text-shadow: 0 0 4px rgba(255, 0, 255, 0.6),
+               0 0 8px rgba(255, 0, 255, 0.4),
+               0 0 12px rgba(0, 255, 255, 0.3);
+}
+
+/* Neon branding */
+.text-neon {
+  color: #00ffff;
+  text-shadow: 0 0 6px #00ffff, 0 0 12px #00ffff;
+  font-weight: 600;
+}
+
+/* tagline */
+.footer-tagline {
+  font-style: italic;
+  color: rgba(255, 64, 128, 0.85);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .header-nav .nav-link { display: none; } /* ✅ ซ่อนเฉพาะลิงก์ */
+  .burger-nav { display: block; }
+  .header-nav .cart-button { display: inline-flex; } /* ✅ ให้ CartButton ยังอยู่ */
+}
+@media (min-width: 1025px) {
+  .header-nav { display: flex; }
+  .burger-nav { display: none; }
+}
+

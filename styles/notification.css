@@ -1,0 +1,128 @@
+/* ===========================
+   Notification Container
+   =========================== */
+.notification-container {
+  position: fixed;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Positions */
+.notification-container.top-right {
+  top: 1rem;
+  right: 1rem;
+  align-items: flex-end;
+}
+
+.notification-container.top-left {
+  top: 1rem;
+  left: 1rem;
+  align-items: flex-start;
+}
+
+.notification-container.bottom-right {
+  bottom: 1rem;
+  right: 1rem;
+  align-items: flex-end;
+}
+
+.notification-container.bottom-left {
+  bottom: 1rem;
+  left: 1rem;
+  align-items: flex-start;
+}
+
+.notification-container.bottom-center {
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  align-items: center;
+}
+
+/* ===========================
+   Notification Box
+   =========================== */
+.notification-box {
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-weight: bold;
+  color: #fff;
+  cursor: pointer;
+  min-width: 240px;
+  box-shadow: 0 0 12px #ff00aa, 0 0 24px #00ffff;
+  backdrop-filter: blur(4px);
+  animation: pulseGlow 2s infinite;
+}
+
+/* Variants */
+.notification-success {
+  background: rgba(0, 255, 136, 0.9);
+  box-shadow: 0 0 12px #00ff88, 0 0 24px #00ff88;
+}
+
+.notification-error {
+  background: rgba(255, 0, 85, 0.9);
+  box-shadow: 0 0 12px #ff0055, 0 0 24px #ff0055;
+}
+
+.notification-info {
+  background: rgba(0, 170, 255, 0.9);
+  box-shadow: 0 0 12px #00aaff, 0 0 24px #00aaff;
+}
+
+/* ===========================
+   Animations
+   =========================== */
+.notification-enter {
+  opacity: 0;
+  transform: translateY(20px) scale(0.9);
+}
+.notification-enter-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 400ms ease, transform 400ms ease;
+}
+.notification-exit {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.notification-exit-active {
+  opacity: 0;
+  transform: translateY(20px) scale(0.9);
+  transition: opacity 400ms ease, transform 400ms ease;
+}
+
+/* Glow pulse effect */
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 12px #ff00aa, 0 0 24px #00ffff; }
+  50% { box-shadow: 0 0 20px #ff00aa, 0 0 40px #00ffff; }
+  100% { box-shadow: 0 0 12px #ff00aa, 0 0 24px #00ffff; }
+}
+
+/* ===========================
+   Responsive
+   =========================== */
+@media (max-width: 768px) {
+  .notification-box {
+    min-width: 200px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .notification-container {
+    top: auto;
+    bottom: 1rem;
+    right: 0.5rem;
+    left: 0.5rem;
+    align-items: center;
+  }
+  .notification-box {
+    min-width: unset;
+    width: 100%;
+    text-align: center;
+    font-size: 0.85rem;
+  }
+}
