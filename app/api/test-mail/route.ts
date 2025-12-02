@@ -1,12 +1,18 @@
-// app/api/test-mail/route.ts
-
 // Imports the necessary module for creating API responses.
 import { NextResponse } from "next/server";
 // Imports the Resend library for email sending.
 import { Resend } from "resend";
 
-// Initializes the Resend client globally using the API key from environment variables.
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Retrieves the API key from environment variables.
+const RESEND_API_KEY = process.env.RESEND_API_KEY;
+
+// Optional fallback: if no API key is provided, return error immediately.
+if (!RESEND_API_KEY) {
+  console.warn("Missing RESEND_API_KEY in environment variables");
+}
+
+// Initializes the Resend client using the API key.
+const resend = RESEND_API_KEY ? new Resend(RESEND_API_KEY) : null;
 
 /**
  * @function GET
@@ -15,32 +21,34 @@ const resend = new Resend(process.env.RESEND_API_KEY);
  * @returns {Promise<NextResponse>} JSON response indicating success or failure of the email attempt.
  */
 export async function GET() {
+  // 1. **Check for Missing API Key**
+  if (!resend) {
+    return NextResponse.json(
+      { success: false, error: "Missing RESEND_API_KEY" },
+      { status: 500 }
+    );
+  }
+
   try {
-    // 1. **Attempt to Send Email**
-    // Calls the Resend API to send a single test email.
+    // 2. **Attempt to Send Email**
     const { data, error } = await resend.emails.send({
-      from: "Neon Apocalypse <onboarding@resend.dev>", // The verified sender address on Resend.
-      to: "test@gmail.com", // Destination email address for the test. // ✅ Use your own email here
-      subject: "🔧 Test Email via Resend", // Subject line for the test email.
-      text: "This is a test of the email system from Neon Apocalypse API using Resend", // Plain text body of the email. (Translated from Thai)
+      from: "Neon Apocalypse <onboarding@resend.dev>", // ✅ Verified sender
+      to: "test@gmail.com", // ✅ Replace with your own email
+      subject: "🔧 Test Email via Resend",
+      text: "This is a test of the email system from Neon Apocalypse API using Resend",
     });
 
-    // 2. **Handle Resend API Error**
+    // 3. **Handle Resend API Error**
     if (error) {
-      // Logs the specific error returned by the Resend API.
       console.error("Resend error:", error);
-      // Returns a JSON response with the failure status and the Resend error object.
       return NextResponse.json({ success: false, error });
     }
 
-    // 3. **Success Response**
-    // Returns a 200 OK response with success status and the data object from Resend (e.g., email ID).
+    // 4. **Success Response**
     return NextResponse.json({ success: true, data });
   } catch (err) {
-    // 4. **Handle Unexpected Catch Error**
-    // Logs any unexpected application or network error during the process.
+    // 5. **Handle Unexpected Catch Error**
     console.error("Resend API error:", err);
-    // Returns a 500 Internal Server Error response.
     return NextResponse.json(
       { success: false, error: "Failed to send test mail" },
       { status: 500 }

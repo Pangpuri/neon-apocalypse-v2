@@ -270,3 +270,21 @@ This project is not just software, but proof that human + AI collaboration can c
 Solo Dev: Pang — visionary creator, designer, developer, architect, QA, product owner
 
 AI Partner: Maki — calm, logical, supportive , scaffolding code + workflow
+
+git commit -m "Add fallback for missing RESEND_API_KEY in test-mail API
+
+- Added environment variable check before initializing Resend
+- Prevents build failure when API key is missing
+- Returns clear JSON error for reviewers
+- Improves onboarding clarity for Neon Apocalypse V2"
+
+### `/api/test-mail`
+
+- Method: `GET`
+- Description: Sends a test email using Resend API
+- Requirements:
+  - Must set `RESEND_API_KEY` in environment variables
+  - Optional fallback to SMTP if `USE_RESEND=false`
+- Response:
+  - `{ success: true, data }` → Email sent
+  - `{ success: false, error }` → Failure reason
